@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Font Import ─── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ─── Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #080814;
+  color: #f8fafc;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Typography ─── */
+.font-mono,
+code,
+pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0f23;
+}
+::-webkit-scrollbar-thumb {
+  background: #6366f133;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f166;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: white;
+}
+
+/* ─── Focus ring for keyboard nav ─── */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ─── Inputs & selects ─── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.4;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+select option {
+  background: #0f0f23;
+  color: white;
+}
+
+/* ─── Line clamp utility ─── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Gradient text utility ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass card ─── */
+.glass {
+  background: rgba(15, 15, 35, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* ─── Animated pulse ring ─── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.8; }
+  70%  { transform: scale(1.3); opacity: 0; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ─── Skeleton shimmer ─── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Floating animation ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────
+   ACCESSIBILITY MODE
+   Applied via <html class="a11y-mode">
+──────────────────────────────────────────── */
+html.a11y-mode body {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Higher contrast text */
+html.a11y-mode .text-slate-400 { color: #cbd5e1 !important; }
+html.a11y-mode .text-slate-500 { color: #94a3b8 !important; }
+html.a11y-mode .text-slate-600 { color: #64748b !important; }
+
+/* Larger font base */
+html.a11y-mode p,
+html.a11y-mode span,
+html.a11y-mode label,
+html.a11y-mode button {
+  font-size: 1rem;
+}
+
+html.a11y-mode h1 { font-size: 2.5rem; }
+html.a11y-mode h2 { font-size: 1.75rem; }
+html.a11y-mode h3 { font-size: 1.3rem; }
+
+/* Remove all CSS animations */
+html.a11y-mode *,
+html.a11y-mode *::before,
+html.a11y-mode *::after {
+  animation-duration:        0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration:       0.01ms !important;
+  scroll-behavior:           auto !important;
+}
+
+/* Stronger focus rings */
+html.a11y-mode :focus-visible {
+  outline:        3px solid #a5b4fc;
+  outline-offset: 4px;
+}
+
+/* Higher contrast borders */
+html.a11y-mode .glass,
+html.a11y-mode [style*="border: 1px solid rgba(99,102,241"] {
+  border-color: rgba(99, 102, 241, 0.5) !important;
+}
+
+/* Skip to content link (always present, visible only on focus) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: #6366f1;
+  color: white;
+  padding: 12px 20px;
+  z-index: 9999;
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
